@@ -1,0 +1,27 @@
+{
+  "name": "tracefang-terminal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/barPageCache.test.ts tests/chartLayers.test.ts tests/chartModel.test.ts tests/chartTimeAxis.test.ts tests/expertAnalysis.test.ts tests/expertDrawing.test.ts tests/expertEvents.test.ts tests/expertOptions.test.ts tests/expertPricePatterns.test.ts tests/expertReplay.test.ts tests/expertRsi.test.ts tests/expertSessions.test.ts tests/expertSmartMoney.test.ts tests/expertTechnical.test.ts tests/historyLoading.test.ts tests/marketSession.test.ts tests/periodPreferences.test.ts tests/realtimeBarStream.test.ts tests/sourcePresentation.test.ts tests/strategyCatalog.test.ts tests/watchlistStreams.test.ts",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "lightweight-charts": "^5.2.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  },
+  "packageManager": "pnpm@10.32.0"
+}

@@ -1,0 +1,42 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+name: tracefang
+
+services:
+  nats:
+    image: nats:2.12-alpine
+    restart: unless-stopped
+    command: ["-c", "/etc/nats/nats-server.conf", "-js", "-sd", "/data", "-m", "8222"]
+    environment:
+      TRACEFANG_NATS_MAX_FRAME_BYTES: ${TRACEFANG_NATS_MAX_FRAME_BYTES:-33554432}
+    ports:
+      - "127.0.0.1:${TRACEFANG_NATS_PORT:-14222}:4222"
+      - "127.0.0.1:${TRACEFANG_NATS_MONITOR_PORT:-18222}:8222"
+    volumes:
+      - ./nats-server.conf:/etc/nats/nats-server.conf:ro
+      - tracefang-nats:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- 'http://127.0.0.1:8222/healthz?js-enabled-only=true' >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${TRACEFANG_POSTGRES_PORT}:5432"
+    volumes:
+      - tracefang-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  tracefang-nats:
+  tracefang-postgres:
